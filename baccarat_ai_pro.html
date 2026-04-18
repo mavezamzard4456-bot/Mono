@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Baccarat AI PRO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body { font-family: Arial; text-align:center; background:#020617; color:white; }
+button { padding:12px; margin:5px; font-size:16px; border:none; border-radius:8px; }
+.P { background:#3b82f6; }
+.B { background:#ef4444; }
+.T { background:#10b981; }
+.reset { background:#6b7280; }
+.grid {
+  display:grid;
+  grid-template-columns: repeat(10, 30px);
+  gap:5px;
+  justify-content:center;
+  margin-top:20px;
+}
+.cell {
+  width:30px; height:30px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px;
+}
+</style>
+</head>
+<body>
+
+<h2>🔥 Baccarat AI PRO</h2>
+
+<div>
+  <button class="P" onclick="add('P')">P</button>
+  <button class="B" onclick="add('B')">B</button>
+  <button class="T" onclick="add('T')">T</button>
+  <button class="reset" onclick="reset()">Reset</button>
+</div>
+
+<h3>AI แนะนำ: <span id="suggest">-</span></h3>
+<h3>เงินเดิมพัน: <span id="bet">10</span></h3>
+<h3>สถิติ: <span id="stats">-</span></h3>
+
+<div class="grid" id="grid"></div>
+
+<script>
+let history = [];
+let baseBet = 10;
+let currentBet = baseBet;
+let lastBet = null;
+
+function add(r){
+  history.push(r);
+  renderGrid();
+  analyze();
+}
+
+function renderGrid(){
+  let grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  history.forEach(x=>{
+    let div = document.createElement("div");
+    div.className = "cell";
+    if(x==='P') div.style.background="#3b82f6";
+    if(x==='B') div.style.background="#ef4444";
+    if(x==='T') div.style.background="#10b981";
+    div.innerText = x;
+    grid.appendChild(div);
+  });
+}
+
+function analyze(){
+  if(history.length < 2) return;
+
+  let last = history[history.length-1];
+
+  let pick = last;
+
+  if(lastBet && lastBet !== last){
+    currentBet *= 2;
+  } else {
+    currentBet = baseBet;
+  }
+
+  lastBet = pick;
+
+  document.getElementById("suggest").innerText = pick === 'P' ? "แทง Player" : "แทง Banker";
+  document.getElementById("bet").innerText = currentBet;
+  document.getElementById("stats").innerText = history.join(" ");
+}
+
+function reset(){
+  history=[];
+  currentBet=baseBet;
+  lastBet=null;
+  document.getElementById("grid").innerHTML="";
+  document.getElementById("suggest").innerText="-";
+  document.getElementById("bet").innerText=baseBet;
+  document.getElementById("stats").innerText="-";
+}
+</script>
+
+</body>
+</html>
